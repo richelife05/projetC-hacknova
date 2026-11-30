@@ -1,0 +1,28 @@
+CHATBOT HACKNOVA + OLLAMA (qwen2.5:3b)
+======================================
+
+1. Ollama doit etre lance (application Ollama ouverte, ou "ollama serve").
+2. Le modele doit etre installe :   ollama pull qwen2.5:3b
+3. Dans Qt Creator : Build > Run qmake, puis Clean All, puis Rebuild All (kit Qt 6.7.3 MinGW 64-bit).
+4. Lancer HackNova, se connecter, ouvrir la page Employes et poser une question au chatbot.
+
+Fonctionnement
+- Le modele recoit le schema de la base Oracle (sans les colonnes de mot de passe) et ecrit une requete SELECT.
+- L'application verifie la requete (SELECT seulement, tables connues, pas de MDP), l'execute en lecture seule,
+  puis le modele redige la reponse a partir du resultat.
+- Les mots de passe ne sont jamais envoyes au modele.
+- Premiere question lente : Ollama charge le modele en memoire (jusqu'a 3 minutes de delai accepte).
+
+Reglages optionnels (variables d'environnement dans Qt Creator > Projets > Run) :
+- HACKNOVA_OLLAMA_URL    (defaut http://localhost:11434)
+- HACKNOVA_OLLAMA_MODEL  (defaut qwen2.5:3b)
+
+Notes
+- Plus besoin de HACKNOVA_GEMINI_API_KEY.
+
+MOT DE PASSE OUBLIE
+- Necessite : colonne EMAIL dans EMPLOYE (ALTER TABLE EMPLOYE ADD (EMAIL VARCHAR2(100));) et email renseigne pour l employe.
+- Gmail : mot de passe d application Google (validation en 2 etapes). Variables HACKNOVA_GMAIL_ADDRESS et HACKNOVA_GMAIL_APP_PASSWORD,
+  ou remplir le fichier hacknova_mail.ini (a la racine du projet, deja fourni, ou a cote de hacknova.exe).
+- Windows : libssl-3-x64.dll et libcrypto-3-x64.dll (OpenSSL) doivent etre accessibles a Qt.
+- integration.cpp / integration.h sont une ancienne version : ils ne sont PAS dans hacknova.pro (ils entreraient en conflit avec employe.cpp).

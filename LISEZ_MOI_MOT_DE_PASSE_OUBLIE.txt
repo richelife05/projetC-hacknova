@@ -1,0 +1,16 @@
+MOT DE PASSE OUBLIE - mode d'emploi
+===================================
+Fonctionnement (deja dans le code) :
+ 1. Login > "Mot de passe oublie ?" > saisir l'identifiant (ex. EMP-018)
+ 2. L'appli lit EMAIL dans la table EMPLOYE d'Oracle et envoie un code a 6 chiffres a cette adresse
+ 3. L'utilisateur saisit le code, puis le nouveau mot de passe (8 a 50 caracteres)
+ 4. UPDATE EMPLOYE SET MDP = ... dans Oracle -> le nouveau mot de passe sert au login
+
+Erreur "535 Username and Password not accepted" = Gmail refuse l'adresse / le mot de passe d'application.
+Ce n'est PAS un bug du code : il faut un mot de passe d'application Google valide.
+
+1) Compte Google expediteur > Securite > activer la "Validation en 2 etapes"
+2) Securite > "Mots de passe des applications" > creer un mot de passe (16 lettres)
+3) Remplir hacknova_mail.ini (address= et app_password=) OU, au prochain echec 535,
+   repondre "Oui" dans l'appli : elle demande les identifiants et les enregistre dans le .ini
+4) Tester avec un employe qui a un vrai email dans Oracle (ex. EMP-018 : lina.hamrouni@gmail.com)
