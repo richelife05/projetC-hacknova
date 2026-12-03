@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GestionEvaluateurs</class>
+ <widget class="QMainWindow" name="GestionEvaluateurs">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1450</width><height>850</height></rect></property>
+  <property name="minimumSize"><size><width>1100</width><height>700</height></size></property>
+  <property name="windowTitle"><string>HACKNOVA — Smart Hackathon Management</string></property>
+  <property name="styleSheet"><string notr="true">
+QMainWindow, QWidget#centralwidget, QWidget#mainContent { background-color: #0B1020; color: #E5E7EB; font-family: "Arial"; font-size: 13px; }
+QToolTip { background-color: #1F2937; color: #E5E7EB; border: 1px solid #6366F1; padding: 6px 10px; border-radius: 6px; }
+QLabel { color: #E5E7EB; background: transparent; }
+
+QFrame#frameNavbar { background-color: #111827; border: 1px solid #1F2937; border-radius: 14px; }
+QLabel#labelNavLogo { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #6366F1, stop:1 #8B5CF6); color: #FFFFFF; font-size: 17px; font-weight: 900; border-radius: 12px; qproperty-alignment: AlignCenter; }
+QLabel#labelNavBrand { color: #FFFFFF; font-size: 15px; font-weight: 900; letter-spacing: 2px; }
+QLabel#labelNavSub { color: #818CF8; font-size: 8px; font-weight: 700; letter-spacing: 2px; }
+QPushButton#btnDashboard, QPushButton#btnEmployes, QPushButton#btnSalles, QPushButton#btnEvaluateurs, QPushButton#btnParticipants, QPushButton#btnSponsors, QPushButton#btnProjets, QPushButton#btnNotifications, QPushButton#btnProfil { background-color: transparent; color: #C7D2FE; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; border: none; border-radius: 8px; padding: 8px 14px; }
+QPushButton#btnDashboard:hover, QPushButton#btnEmployes:hover, QPushButton#btnSalles:hover, QPushButton#btnEvaluateurs:hover, QPushButton#btnParticipants:hover, QPushButton#btnSponsors:hover, QPushButton#btnProjets:hover, QPushButton#btnNotifications:hover, QPushButton#btnProfil:hover { background-color: #1F2937; color: #FFFFFF; }
+QPushButton#btnEvaluateurs { background-color: #312E81; color: #FFFFFF; border-bottom: 2px solid #6366F1; }
+QPushButton#btnDeconnexion { background-color: transparent; color: #F87171; border: 1px solid #7F1D1D; font-size: 11px; font-weight: 800; letter-spacing: 1px; border-radius: 8px; padding: 8px 14px; }
+QPushButton#btnDeconnexion:hover { background-color: #B91C1C; color: #FFFFFF; border: 1px solid #B91C1C; }
+QFrame#cardStats { background-color: #111827; border: 1px solid #1F2937; border-radius: 14px; }
+QLabel#labelStatsTitle { color: #FFFFFF; font-size: 12px; font-weight: 800; }
+QLabel#labelStatutPie { background: transparent; }
+QLabel#lblBarActifs { color: #34D399; font-size: 11px; font-weight: 800; }
+QLabel#lblBarInactifs { color: #F87171; font-size: 11px; font-weight: 800; }
+QLabel#valBarActifs, QLabel#valBarInactifs { color: #FFFFFF; font-size: 11px; font-weight: 800; }
+QProgressBar { background-color: #1F2937; border: none; border-radius: 4px; max-height: 8px; min-height: 8px; text-align: center; }
+QProgressBar#barActifs::chunk { background-color: #34D399; border-radius: 4px; }
+QProgressBar#barInactifs::chunk { background-color: #F87171; border-radius: 4px; }
+
+QLabel#pageTitle { color: #FFFFFF; font-size: 28px; font-weight: 900; }
+QLabel#subTitle { color: #94A3B8; font-size: 13px; }
+
+QFrame#statCard, QFrame#statCardDistribution { background-color: #111827; border: 1px solid #1F2937; border-radius: 14px; }
+QFrame#statCardBlue { background-color: #111827; border: 1px solid #312E81; border-radius: 14px; }
+QFrame#statCardRed { background-color: #111827; border: 1px solid #7F1D1D; border-radius: 14px; }
+QLabel#lblInactifs { color: #F87171; font-size: 31px; font-weight: 700; }
+
+QLineEdit, QComboBox, QSpinBox { background-color: #0B1020; border: 1.5px solid #374151; border-radius: 8px; padding: 8px 12px; min-height: 20px; color: #E5E7EB; selection-background-color: #6366F1; selection-color: #FFFFFF; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border: 1.5px solid #6366F1; background-color: #111827; }
+QLineEdit:read-only { background-color: #1F2937; color: #94A3B8; }
+QComboBox::drop-down { border: none; width: 24px; }
+QComboBox QAbstractItemView { background-color: #111827; border: 1px solid #374151; selection-background-color: #6366F1; selection-color: #FFFFFF; color: #E5E7EB; outline: none; }
+
+QPushButton { border-radius: 8px; padding: 10px 18px; font-weight: 800; font-size: 11px; letter-spacing: 1px; }
+QPushButton#btnAjouter, QPushButton#btnRechercher, QPushButton#btnMetier1 { background-color: #4338CA; color: #FFFFFF; border: none; }
+QPushButton#btnAjouter:hover, QPushButton#btnRechercher:hover, QPushButton#btnMetier1:hover { background-color: #6366F1; }
+QPushButton#btnAnnuler, QPushButton#btnTrier { background-color: #475569; color: #E5E7EB; border: none; }
+QPushButton#btnAnnuler:hover, QPushButton#btnTrier:hover { background-color: #64748B; color: #FFFFFF; }
+QPushButton#btnExporter { background-color: #047857; color: #FFFFFF; border: none; }
+QPushButton#btnExporter:hover { background-color: #34D399; }
+QPushButton#btnMetier2 { background-color: #047857; color: #FFFFFF; border: none; }
+QPushButton#btnMetier2:hover { background-color: #34D399; }
+QPushButton#btnDuree { background-color: #0E7490; color: #FFFFFF; border: none; }
+QPushButton#btnDuree:hover { background-color: #06B6D4; }
+QPushButton#btnDuree[defini="true"] { background-color: #047857; }
+QPushButton#btnDuree[defini="true"]:hover { background-color: #34D399; }
+QPushButton#btnModifier { background-color: #4338CA; color: #FFFFFF; border: none; }
+QPushButton#btnSupprimer { background-color: #B91C1C; color: #FFFFFF; border: none; }
+
+QPushButton#menuButton { background-color: transparent; color: #C7D2FE; text-align: left; border: none; padding: 13px 15px; font-size: 11px; font-weight: 800; }
+QPushButton#menuButton:hover { background-color: #1F2937; color: #FFFFFF; }
+QPushButton#menuButton:checked { background-color: #312E81; color: #FFFFFF; border-bottom: 2px solid #6366F1; }
+QPushButton#btnDeconnexion { background-color: transparent; color: #F87171; border: 1px solid #7F1D1D; }
+QPushButton#btnDeconnexion:hover { background-color: #B91C1C; color: #FFFFFF; border: 1px solid #B91C1C; }
+
+QTableView { background-color: #0B1020; alternate-background-color: #111827; border: 1px solid #1F2937; border-radius: 10px; gridline-color: #1F2937; color: #E5E7EB; selection-background-color: #312E81; selection-color: #FFFFFF; outline: none; }
+QTableView::item { padding: 6px; border-bottom: 1px solid #1F2937; }
+QTableView::item:selected { background-color: #312E81; color: #FFFFFF; }
+QHeaderView::section { background-color: #111827; color: #818CF8; padding: 12px 10px; border: none; border-right: 1px solid #1F2937; border-bottom: 2px solid #6366F1; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+QHeaderView::section:vertical { background-color: #111827; color: #818CF8; border: none; border-bottom: 1px solid #1F2937; padding: 4px 10px; }
+QTableView QTableCornerButton::section { background-color: #111827; border: none; }
+
+QScrollBar:vertical { background: #111827; width: 10px; border-radius: 5px; margin: 0; }
+QScrollBar::handle:vertical { background: #374151; border-radius: 5px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #6366F1; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar:horizontal { background: #111827; height: 10px; border-radius: 5px; margin: 0; }
+QScrollBar::handle:horizontal { background: #374151; border-radius: 5px; min-width: 30px; }
+QScrollBar::handle:horizontal:hover { background: #6366F1; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+QMessageBox, QDialog { background-color: #111827; color: #E5E7EB; }
+QMessageBox QLabel { color: #E5E7EB; font-size: 13px; }
+QMessageBox QPushButton, QDialog QPushButton { background-color: #4338CA; color: #FFFFFF; border: none; min-width: 80px; }
+QMessageBox QPushButton:hover, QDialog QPushButton:hover { background-color: #6366F1; }
+  </string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutRoot">
+    <property name="spacing"><number>0</number></property><property name="leftMargin"><number>14</number></property><property name="topMargin"><number>12</number></property><property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>0</number></property>
+    <item>
+     <widget class="QFrame" name="frameNavbar">
+      <property name="minimumSize"><size><width>0</width><height>78</height></size></property><property name="maximumSize"><size><width>16777215</width><height>78</height></size></property>
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QHBoxLayout" name="navLayout">
+       <property name="leftMargin"><number>16</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>16</number></property><property name="bottomMargin"><number>8</number></property><property name="spacing"><number>6</number></property>
+       <item><widget class="QLabel" name="labelNavLogo"><property name="minimumSize"><size><width>54</width><height>54</height></size></property><property name="maximumSize"><size><width>54</width><height>54</height></size></property><property name="text"><string>HN</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+       <item>
+        <layout class="QVBoxLayout" name="brandLayout">
+         <property name="spacing"><number>2</number></property><property name="leftMargin"><number>8</number></property><property name="rightMargin"><number>22</number></property>
+         <item><widget class="QLabel" name="labelNavBrand"><property name="text"><string>HACKNOVA</string></property></widget></item>
+         <item><widget class="QLabel" name="labelNavSub"><property name="text"><string>SMART HACKATHON</string></property></widget></item>
+        </layout>
+       </item>
+       <item><widget class="QPushButton" name="btnDashboard"><property name="text"><string>TABLEAU DE BORD</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnEmployes"><property name="text"><string>👤 EMPLOYÉS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnSalles"><property name="text"><string>🏛 SALLES</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnEvaluateurs"><property name="text"><string>📊 ÉVALUATEURS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnParticipants"><property name="text"><string>👥 PARTICIPANTS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnSponsors"><property name="text"><string>🤝 SPONSORS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnProjets"><property name="text"><string>💡 PROJETS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnNotifications"><property name="text"><string>NOTIFICATIONS</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><widget class="QPushButton" name="btnProfil"><property name="text"><string>PROFIL</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+       <item><spacer name="navSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+       <item><widget class="QPushButton" name="btnDeconnexion"><property name="text"><string>DÉCONNEXION</string></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="mainContent" native="true">
+      <layout class="QVBoxLayout" name="verticalLayoutMain">
+       <property name="leftMargin"><number>32</number></property><property name="topMargin"><number>28</number></property><property name="rightMargin"><number>28</number></property><property name="bottomMargin"><number>14</number></property><property name="spacing"><number>8</number></property>
+       <item><widget class="QLabel" name="pageTitle"><property name="text"><string>Gestion des évaluateurs</string></property></widget></item>
+       <item><widget class="QLabel" name="subTitle"><property name="text"><string>Entité : évaluateur  •  Utilisateurs : Responsables</string></property></widget></item>
+       <item>
+        <layout class="QHBoxLayout" name="statsLayout">
+         <property name="spacing"><number>16</number></property>
+         <item><widget class="QFrame" name="statCardBlue"><property name="minimumSize"><size><width>0</width><height>160</height></size></property><layout class="QVBoxLayout" name="statLayout1"><property name="leftMargin"><number>20</number></property><item><widget class="QLabel" name="labelTotal"><property name="text"><string>Nombre total d'évaluateurs</string></property><property name="styleSheet"><string>color:#94A3B8;</string></property></widget></item><item><widget class="QLabel" name="lblTotal"><property name="text"><string>6</string></property><property name="styleSheet"><string>color:#FFFFFF;font-size:31px;font-weight:700;</string></property></widget></item></layout></widget></item>
+         <item><widget class="QFrame" name="statCard"><property name="minimumSize"><size><width>0</width><height>160</height></size></property><layout class="QVBoxLayout" name="statLayout2"><property name="leftMargin"><number>20</number></property><item><widget class="QLabel" name="labelActifs"><property name="text"><string>Disponibles (actifs)</string></property><property name="styleSheet"><string>color:#94A3B8;</string></property></widget></item><item><widget class="QLabel" name="lblActifs"><property name="text"><string>4</string></property><property name="styleSheet"><string>color:#FFFFFF;font-size:31px;font-weight:700;</string></property></widget></item></layout></widget></item>
+         <item><widget class="QFrame" name="statCardRed"><property name="minimumSize"><size><width>0</width><height>160</height></size></property><layout class="QVBoxLayout" name="statLayout3"><property name="leftMargin"><number>20</number></property><item><widget class="QLabel" name="labelInactifs"><property name="text"><string>Non disponibles (inactifs)</string></property><property name="styleSheet"><string>color:#F87171;</string></property></widget></item><item><widget class="QLabel" name="lblInactifs"><property name="text"><string>2</string></property></widget></item></layout></widget></item>
+         <item>
+          <widget class="QFrame" name="cardStats">
+           <property name="minimumSize"><size><width>0</width><height>160</height></size></property>
+           <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+           <layout class="QVBoxLayout" name="cardStatsLayout">
+            <property name="leftMargin"><number>18</number></property><property name="topMargin"><number>10</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>10</number></property><property name="spacing"><number>4</number></property>
+            <item><widget class="QLabel" name="labelStatsTitle"><property name="text"><string>📊 Statistiques des évaluateurs</string></property></widget></item>
+            <item>
+             <layout class="QHBoxLayout" name="statsRow">
+              <property name="spacing"><number>18</number></property>
+              <item><widget class="QLabel" name="labelStatutPie"><property name="minimumSize"><size><width>250</width><height>112</height></size></property><property name="maximumSize"><size><width>250</width><height>112</height></size></property><property name="text"><string/></property></widget></item>
+              <item>
+               <layout class="QGridLayout" name="barsGrid">
+                <property name="horizontalSpacing"><number>14</number></property><property name="verticalSpacing"><number>22</number></property>
+                <item row="0" column="0"><widget class="QLabel" name="lblBarActifs"><property name="text"><string>Actifs</string></property></widget></item>
+                <item row="0" column="1"><widget class="QProgressBar" name="barActifs"><property name="textVisible"><bool>false</bool></property><property name="maximum"><number>1</number></property></widget></item>
+                <item row="0" column="2"><widget class="QLabel" name="valBarActifs"><property name="text"><string>0</string></property></widget></item>
+                <item row="1" column="0"><widget class="QLabel" name="lblBarInactifs"><property name="text"><string>Inactifs</string></property></widget></item>
+                <item row="1" column="1"><widget class="QProgressBar" name="barInactifs"><property name="textVisible"><bool>false</bool></property><property name="maximum"><number>1</number></property></widget></item>
+                <item row="1" column="2"><widget class="QLabel" name="valBarInactifs"><property name="text"><string>0</string></property></widget></item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item><spacer name="spacerMid"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item>
+       <item><widget class="QLabel" name="formTitle"><property name="text"><string>Informations de l'évaluateur</string></property><property name="styleSheet"><string>font-size:16px;font-weight:800;color:#FFFFFF;</string></property></widget></item>
+       <item>
+        <layout class="QHBoxLayout" name="formLayout">
+         <property name="spacing"><number>14</number></property>
+         <item><layout class="QVBoxLayout" name="idLayout"><item><widget class="QLabel" name="idLabel"><property name="text"><string>ID évaluateur</string></property><property name="styleSheet"><string>font-weight:800;color:#94A3B8;font-size:10px;letter-spacing:1px;</string></property></widget></item><item><widget class="QLineEdit" name="inputId"><property name="placeholderText"><string>E007</string></property></widget></item></layout></item>
+         <item><layout class="QVBoxLayout" name="nomLayout"><item><widget class="QLabel" name="nomLabel"><property name="text"><string>Nom</string></property><property name="styleSheet"><string>font-weight:800;color:#94A3B8;font-size:10px;letter-spacing:1px;</string></property></widget></item><item><widget class="QLineEdit" name="inputNom"><property name="placeholderText"><string>Nom</string></property></widget></item></layout></item>
+         <item><layout class="QVBoxLayout" name="prenomLayout"><item><widget class="QLabel" name="prenomLabel"><property name="text"><string>Prénom</string></property><property name="styleSheet"><string>font-weight:800;color:#94A3B8;font-size:10px;letter-spacing:1px;</string></property></widget></item><item><widget class="QLineEdit" name="inputPrenom"><property name="placeholderText"><string>Prénom</string></property></widget></item></layout></item>
+
+         <item><layout class="QVBoxLayout" name="dureeLayout"><item><widget class="QLabel" name="dureeLabel"><property name="text"><string>Emploi du temps</string></property><property name="styleSheet"><string>font-weight:800;color:#94A3B8;font-size:10px;letter-spacing:1px;</string></property></widget></item><item><widget class="QPushButton" name="btnDuree"><property name="text"><string>Durée</string></property><property name="minimumSize"><size><width>110</width><height>42</height></size></property><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property></widget></item></layout></item>
+         <item><widget class="QPushButton" name="btnAjouter"><property name="text"><string>Ajouter</string></property><property name="minimumSize"><size><width>88</width><height>42</height></size></property></widget></item>
+         <item><widget class="QPushButton" name="btnAnnuler"><property name="text"><string>Annuler</string></property><property name="minimumSize"><size><width>88</width><height>42</height></size></property></widget></item>
+        </layout>
+       </item>
+       <item><spacer name="spacerList"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item>
+       <item>
+        <layout class="QHBoxLayout" name="listHeaderLayout">
+         <item><widget class="QLabel" name="listTitle"><property name="text"><string>Liste des évaluateurs</string></property><property name="styleSheet"><string>font-size:16px;font-weight:800;color:#FFFFFF;</string></property></widget></item>
+         <item><spacer name="listHeaderSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         <item><widget class="QLineEdit" name="inputRecherche"><property name="minimumSize"><size><width>300</width><height>0</height></size></property><property name="placeholderText"><string>Rechercher un évaluateur...</string></property></widget></item>
+         <item><widget class="QPushButton" name="btnRechercher"><property name="text"><string>Rechercher</string></property></widget></item>
+         <item><widget class="QPushButton" name="btnTrier"><property name="text"><string>Trier</string></property></widget></item>
+         <item><widget class="QPushButton" name="btnExporter"><property name="text"><string>Exporter</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableView" name="tableEvaluateurs">
+         <property name="minimumSize"><size><width>0</width><height>150</height></size></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="showGrid"><bool>true</bool></property>
+         <property name="sortingEnabled"><bool>false</bool></property>
+         <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+        </widget>
+       </item>
+       <item><spacer name="bottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>5</height></size></property></spacer></item>
+       <item>
+        <layout class="QHBoxLayout" name="metiersLayout">
+         <property name="spacing"><number>14</number></property>
+         <item><widget class="QPushButton" name="btnMetier1"><property name="minimumSize"><size><width>0</width><height>42</height></size></property><property name="maximumSize"><size><width>16777215</width><height>42</height></size></property><property name="text"><string>◆  Métier 1 : Tech Challenge Analyst</string></property></widget></item>
+         <item><widget class="QPushButton" name="btnMetier2"><property name="minimumSize"><size><width>0</width><height>42</height></size></property><property name="maximumSize"><size><width>16777215</width><height>42</height></size></property><property name="text"><string>◆  Métier 2 : Project Feasibility Analyst</string></property></widget></item>
+         <item><spacer name="metierSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

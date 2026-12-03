@@ -1,0 +1,13 @@
+ORDRE DE DEMONSTRATION DANS ORACLE SQL DEVELOPER
+
+1) 01_CRUD_EVALUATEUR.sql
+2) 02_DISPONIBILITE_STATISTIQUES.sql
+3) 03_METIER2_AFFECTATION.sql
+4) 04_METIER1_SCORE_CLASSEMENT.sql
+
+Le fichier 00_SCRIPT_ORIGINAL_REQUETES.sql est le script deja fourni dans le projet.
+Voir ../GUIDE_VALIDATION_SQL.md pour l'explication et la correspondance C++ / SQL.
+
+IMPORTANT : gestion_evaluateurs.cpp reste le code de l'interface Qt.
+Le SQL correspondant aux traitements de la base est presente dans les scripts et
+dans evaluateur.cpp sous forme de requetes envoyees a Oracle via QSqlQuery.
