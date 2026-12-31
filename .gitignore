@@ -1,0 +1,28 @@
+# Fichiers spécifiques à Qt Creator
+*.pro.user
+*.pro.user.*
+*.autosave
+*.qbs.user
+*.creator.user
+
+# Dossiers de compilation
+build/
+debug/
+release/
+bin/
+obj/
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# Fichiers générés
+Makefile*
+*.o
+*.a
+*.so
+*.dll
+*.exe
