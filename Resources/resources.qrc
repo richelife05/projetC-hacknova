@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="logo_sans_fond_petit.png">logo.png</file>
+    </qresource>
+    <qresource prefix="/demo">
+        <file alias="hn_schema.sql">demo/hn_schema.sql</file>
+        <file alias="hn_donnees.sql">demo/hn_donnees.sql</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,62 @@
+# Fichiers générés par Qt / qmake / MinGW / CMake
+build/
+build-*/
+Executable/
+debug/
+release/
+Makefile
+Makefile.*
+.qmake.stash
+*.o
+*.obj
+*.a.bak
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.lib
+*.exp
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+
+# Paramètres locaux Qt Creator / IDE
+.qtcreator/
+.qtc_clangd/
+*.pro.user
+*.pro.user.*
+*.autosave
+.vscode/
+.idea/
+
+# Identifiants, secrets et configuration locale
+hacknova_mail.ini
+*.ini
+.env
+*.env
+EDITION_TEST.txt
+
+# Bases locales, exports et sauvegardes sensibles
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.dmp
+*_export_*.sql
+HACKNOVA_base_complete.sql
+sauvegarde_*/
+Sauvegardes/
+
+# Fichiers temporaires et système
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+Thumbs.db
+.DS_Store
+desktop.ini
