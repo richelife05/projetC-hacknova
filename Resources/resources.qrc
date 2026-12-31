@@ -1,0 +1,30 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="logo_sans_fond_petit.png">logo.png</file>
+        <file>logo_el_fallega.png</file>
+        <file>equipe/rayen.jpg</file>
+        <file>equipe/lina.jpg</file>
+        <file>equipe/chahd.jpg</file>
+        <file>equipe/fatma.jpg</file>
+        <file>equipe/amine.jpg</file>
+    </qresource>
+    <qresource prefix="/demo">
+        <file alias="hn_schema.sql">demo/hn_schema.sql</file>
+        <file alias="hn_donnees.sql">demo/hn_donnees.sql</file>
+    </qresource>
+    <qresource prefix="/vitrine">
+        <file alias="dashboard-clair.jpg">vitrine/dashboard-clair.jpg</file>
+        <file alias="dashboard-sombre.jpg">vitrine/dashboard-sombre.jpg</file>
+        <file alias="demo-sombre.jpg">vitrine/demo-sombre.jpg</file>
+        <file alias="employes-sombre.jpg">vitrine/employes-sombre.jpg</file>
+        <file alias="evaluateurs-sombre.jpg">vitrine/evaluateurs-sombre.jpg</file>
+        <file alias="fiche-sombre.jpg">vitrine/fiche-sombre.jpg</file>
+        <file alias="participants-clair.jpg">vitrine/participants-clair.jpg</file>
+        <file alias="projets-sombre.jpg">vitrine/projets-sombre.jpg</file>
+        <file alias="salles-sombre.jpg">vitrine/salles-sombre.jpg</file>
+        <file alias="site-clair.jpg">vitrine/site-clair.jpg</file>
+        <file alias="site-sombre.jpg">vitrine/site-sombre.jpg</file>
+        <file alias="sponsors-clair.jpg">vitrine/sponsors-clair.jpg</file>
+    </qresource>
+
+</RCC>
